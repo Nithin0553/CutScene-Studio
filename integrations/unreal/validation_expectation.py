@@ -28,8 +28,12 @@ def _binding_table(plan: dict[str, Any]) -> dict[str, dict[str, Any]]:
 def build_expectation(
     csir: dict[str, Any],
     mapping: dict[str, Any],
+    *,
+    prepared_plan: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    plan = csir_plan.build_plan(csir, mapping)
+    # Studio may add capture-derived and adaptive actions beyond the legacy
+    # CSIR-only planner. Its independently replayed plan is authoritative.
+    plan = prepared_plan if prepared_plan is not None else csir_plan.build_plan(csir, mapping)
     bindings = _binding_table(plan)
 
     dynamic_or_skeletal = {
@@ -42,7 +46,7 @@ def build_expectation(
     # Static/prepared actor transforms. Dynamic and skeletal actors are validated from
     # their actual Sequencer data/root trajectory, not from an editor-evaluated actor pose.
     for operation in scene_prep.build_scene_prep(csir, mapping):
-        name = str(operation["actor_label"])
+        name = str(operation["entity_name"])
         if name not in bindings or name in dynamic_or_skeletal:
             continue
         bindings[name]["canonical_world_transform"] = readback_math.target_transform_to_canonical(

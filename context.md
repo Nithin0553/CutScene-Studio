@@ -83,6 +83,12 @@ flowchart TD
 - No runtime implementation or real-engine transfer test is implied by architecture approval.
 
 
+### 2026-11-28 — Lint regression passed; connect native sequence-value audit
+
+- Owner confirmed all Ruff and five-module regression checks passed at 30667ff; last complete baseline remains 1,168 passes / seven external historical skips, 26 UI scenarios. PR #1 draft, no current CI runs.
+- Architectural audit found Studio generation readback only invoked structure/hierarchy checks, not existing detailed validation_expectation/readback_level_sequence/packages.validation.core. Integrated a separate candidate-owned semantic readback report, source/plan replay and exact project/level checks, actual native Sequencer value comparison, playhead restoration, and explicit INCOMPLETE for action families not measured by the existing reader (including scalar/bool properties, visibility and root lock). Expectations use the replayed Studio plan rather than rebuilding only the legacy CSIR plan; static expectations key by source entity name, not actor label. Generation report/job/UI display separate semantic status and counts; no fidelity or restart claim. Native binding ID absence cannot pass. Existing repair outcome and structural checks unchanged.
+- Seven pure comparison regression cases added. Tests not executed remotely. Run semantic, legacy validation/expectation, generation-readback, host/UI and full regression. Native APIs, source-capture local-space semantics, actual binding identity, unmatched/duplicate tracks, scalar properties and post-reopen detailed value comparison remain to be audited; this is not universal semantic coverage. Keep Unity/Unreal/Ollama closed during software checks.
+
 ### 2026-11-28 — Full Python/Node regression passed; test-only lint correction
 
 - Owner verified exact HEAD 2436ed9 on Windows: 1,168 passed, seven historical external Stage 4 evidence fixture skips, zero failures in 284.06 seconds. All 26 Node UI scenarios and both JavaScript syntax checks passed. pip check, LangGraph and other dependency imports, Python compileall, repository hygiene and git diff --check passed. No AI dependency skips. Existing untracked Unity package .meta files preserved; do not clean or stage them incidentally.

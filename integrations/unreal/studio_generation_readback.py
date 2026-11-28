@@ -77,4 +77,15 @@ def capture(workspace: str | Path, job: dict[str, Any], *, unreal_api: Any) -> d
     except (OSError, ValueError, RuntimeError, AttributeError, KeyError) as exc:
         results["source_hierarchy"] = "INCOMPLETE"
         results["source_hierarchy_error"] = str(exc)
+    semantic_path = candidate / ("semantic-readback-" + job_id + ".json")
+    try:
+        import studio_semantic_readback
+
+        report = studio_semantic_readback.capture(candidate, job, semantic_path, unreal_api=unreal_api)
+        results["sequence_semantics"] = report["status"]
+        results["sequence_semantics_summary"] = report["summary"]
+        results["sequence_semantics_report"] = str(semantic_path)
+    except (OSError, ValueError, RuntimeError, AttributeError, KeyError, TypeError, ImportError) as exc:
+        results["sequence_semantics"] = "INCOMPLETE"
+        results["sequence_semantics_error"] = str(exc)
     return results

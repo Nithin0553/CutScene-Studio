@@ -366,6 +366,10 @@
         v.persistence?.restart_verified?'Verified in a different Unreal process':
         'Not verified — reopen the saved map in a new Unreal Editor process')+'</p>'+
       '<p>CineTwin behavioral parity: '+(state.diagnosis?'Measured — not full fidelity':'Not verified')+'</p>'+
+      '<p>Sequence value conformance: '+esc(j.sequence_semantics_status||'Not verified')+'</p>'+
+      (j.sequence_semantics_summary?'<p>'+esc(j.sequence_semantics_summary.passed)+' passed · '+
+        esc(j.sequence_semantics_summary.failed)+' failed · '+esc(j.sequence_semantics_summary.incomplete)+' incomplete</p>':'')+
+      (j.sequence_semantics_error?'<p class="subnote">'+esc(j.sequence_semantics_error)+'</p>':'')+
       '<p>Visual fidelity: '+esc(v.visual?.status||'Not verified')+'</p>'+
       '</div>'+
       repairPanel()+research()+'<div class="center-actions">'+button('New Transfer','projects',state.busy,'secondary')+'</div></main>';

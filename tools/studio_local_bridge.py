@@ -868,6 +868,7 @@ def job_status(job_id: str, folder: Path = WORKSPACE) -> dict[str, Any]:
         'closed_loop_report_file', 'closed_loop_error', 'repair_iterations',
         'repair_changes', 'repair_status', 'repair_error',
         'repair_feedback_ready', 'repair_outcome_status', 'repair_outcome_error',
+        'sequence_semantics_status', 'sequence_semantics_summary', 'sequence_semantics_error',
         'execution_stage', 'failure_stage')}
     # Read only the exact receipt belonging to this job's candidate.
     # Expose the actionable failed operation without publishing a traceback

@@ -83,6 +83,12 @@ flowchart TD
 - No runtime implementation or real-engine transfer test is implied by architecture approval.
 
 
+### 2026-11-28 — Semantic regression passed; scalar and visual activation readback
+
+- Owner confirmed all targeted semantic, Ruff and UI checks passed at 5b22624 (exact count not supplied). Last full suite remains 1,168 passes/seven external skips; 26 Node scenarios. Draft PR #1 open; no CI runs.
+- Added independent native property observer for property_float, property_bool and actor_visibility. Resolve exact actor or unique mapped component, compare actual bound object path, track class, property name/path, single writer/section/channel, section range and active state, finite key values and display frames without subframe snapping; verify native float interpolation enum and invert bHidden into visibility channel semantics. Missing reflected APIs or unresolved binding evidence stay INCOMPLETE. Native property observations are joined by action index and identity in separate generation sequence-conformance report; existing unsupported root-lock stays incomplete. No script/collision activation or rendering fidelity claim. Numeric key comparison uses 1e-6 relative/absolute tolerance for float storage.
+- Added 14 mock observer tests; existing semantic tests still require incomplete when no observation exists. New checks not executed remotely. Native reflection availability (including section activation and float interpolation) unverified; no editor launch. Next audit exact binding correspondence for legacy readback and post-reopen detailed semantics, then full regression/native benchmark acceptance. Keep engines/Ollama closed.
+
 ### 2026-11-28 — Lint regression passed; connect native sequence-value audit
 
 - Owner confirmed all Ruff and five-module regression checks passed at 30667ff; last complete baseline remains 1,168 passes / seven external historical skips, 26 UI scenarios. PR #1 draft, no current CI runs.

@@ -37,7 +37,27 @@ def assess(expected, actual, plan):
             checks.append({"id": "studio.binding_identity." + name,
                            "category": "STRUCTURAL", "status": "INCOMPLETE",
                            "message": "No native sequence binding identity observed."})
-    unmeasured = sorted({row["kind"] for row in plan["actions"]} - SUPPORTED_ACTIONS)
+    from studio_scalar_readback import ACTION_CLASSES
+
+    property_rows = actual.get("scalar_property_readback", [])
+    unmeasured = sorted({row["kind"] for row in plan["actions"]}
+                        - SUPPORTED_ACTIONS - ACTION_CLASSES.keys())
+    for index, action in enumerate(plan["actions"]):
+        if action["kind"] not in ACTION_CLASSES:
+            continue
+        matches = [row for row in property_rows if row.get("action_index") == index
+                   and row.get("kind") == action["kind"]
+                   and row.get("entity") == action.get("entity_name")]
+        observation = matches[0] if len(matches) == 1 else {}
+        status = observation.get("status")
+        if status not in {"PASS", "FAIL", "INCOMPLETE"}:
+            status = "INCOMPLETE"
+        checks.append({"id": "studio.property." + str(index), "category": "PROPERTY",
+                       "status": status, "expected": action,
+                       "actual": observation.get("observed"),
+                       "message": observation.get("reason") or
+                       ("Native property track values checked." if status == "PASS"
+                        else "Native property evidence missing or ambiguous.")})
     for kind in unmeasured:
         checks.append({"id": "studio.unmeasured_action." + kind,
                        "category": "COVERAGE", "status": "INCOMPLETE",
@@ -83,6 +103,13 @@ def capture(candidate, job, output, *, unreal_api):
     previous_time = lib.get_current_time() if previous else None
     try:
         actual = readback_level_sequence.readback(job["sequence_path"], mapping)
+        from studio_scalar_readback import capture as scalar_capture
+
+        try:
+            actual["scalar_property_readback"] = scalar_capture(
+                job["sequence_path"], plan, unreal_api, readback_level_sequence)
+        except (RuntimeError, ValueError, AttributeError, TypeError, ImportError) as exc:
+            actual["scalar_property_readback_error"] = str(exc)
     finally:
         if previous:
             lib.open_level_sequence(previous)

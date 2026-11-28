@@ -83,6 +83,11 @@ flowchart TD
 - No runtime implementation or real-engine transfer test is implied by architecture approval.
 
 
+### 2026-11-28 — AI proposal attribution blocker during UI smoke test
+
+- Owner clicked Prepare supported parts and received "AI proposal lacks a matching backend action; review required." The source analysis completed sufficiently to reach prepared_transfer._compose_candidate, which rejects proposed mappings without exact source-track attribution in transfer_backend.compose_ai_handoff. This is still preparation, not native execution; no approved candidate from this attempt.
+- Exact failing source track/action is not visible in screenshot. Existing host preserves the source-analysis and mapping sibling JSON files even on failure. Read-only replay using tools.studio_candidate path bootstrap and transfer_backend.inspect_ai_handoff with the saved matching pair, current connection CSIR and matching optional capture will expose all mismatched tracks and backend details without new Ollama inference or native mutation. Do not bypass attribution, change source, re-export or retry blindly. Owner should provide replay output; distinguish missing conversion from provenance/dispatch defect before correcting general algorithm. No code change or new test performed.
+
 ### 2026-11-28 — First native UI preparation blocker: AudioListener
 
 - Owner screenshot during Benchmark 001 UI preparation shows strict source census blocked on two UnityEngine.AudioListener occurrences, CAM_A_Wide and CAM_B_Close, both NATIVE_COMPONENT_EXTRACTION_OR_ADAPTER_REQUIRED; ten native source snapshots recorded with collision, URP and signal behavior unverified. UI states no Unreal assets modified. This is a pre-analysis census gate, not a native transfer failure. Enabled states and runtime listener switching have not been supplied.

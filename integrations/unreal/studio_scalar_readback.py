@@ -135,7 +135,7 @@ def observe(action, sequence, api, reader, channel_reader):
         if not callable(active):
             active = getattr(section, "is_active", None)
         if not callable(active):
-            raise RuntimeError("Native property section activation evidence unavailable.")
+            raise TypeError("Native property section activation evidence unavailable.")
         if active() is not True:
             raise ValueError("Native property section inactive.")
         channels = channel_reader(section)
@@ -150,7 +150,7 @@ def observe(action, sequence, api, reader, channel_reader):
         row["status"] = "PASS"
     except ValueError as exc:
         row.update(status="FAIL", reason=str(exc))
-    except Exception as exc:
+    except (AttributeError, RuntimeError, TypeError, LookupError, OSError, OverflowError) as exc:
         row.update(status="INCOMPLETE", reason=str(exc))
     return row
 

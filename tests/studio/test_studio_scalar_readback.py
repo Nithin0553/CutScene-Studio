@@ -67,3 +67,15 @@ def test_property_values_and_visibility_inversion(kind):
 ])
 def test_property_observation_fails_closed(case, status):
     assert scalar.observe(*fixture("property_float", case))["status"] == status
+
+
+@pytest.mark.parametrize("error", [RuntimeError, AttributeError, TypeError, KeyError, OSError, OverflowError])
+def test_native_channel_api_failure_remains_incomplete(error):
+    action, sequence, api, reader, _channels = fixture("property_float", "valid")
+
+    def unavailable(_section):
+        raise error("Native channel evidence unavailable.")
+
+    result = scalar.observe(action, sequence, api, reader, unavailable)
+    assert result["status"] == "INCOMPLETE"
+    assert "Native channel evidence unavailable." in result["reason"]

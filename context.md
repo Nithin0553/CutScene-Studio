@@ -83,6 +83,12 @@ flowchart TD
 - No runtime implementation or real-engine transfer test is implied by architecture approval.
 
 
+### 2026-11-28 — Transition to controlled real UI transfer testing
+
+- Owner asked to stop repeating extensive software suites and move to actual UI transfer. Recommend controlled Benchmark 001 AI-assisted native smoke test now, then Benchmark 002 after diagnosing real findings. Last complete baseline: 1,168 passed/seven historical external skips; 26 UI scenarios passed. Latest scalar readback lint correction at 7f2ce87 and six new cases not yet locally verified. One optional focused Ruff + scalar test check is sufficient before this smoke test; do not require another full regression before launch.
+- Use existing checkout and storage root on D:, existing local model, a fresh backed-up Unreal staging level, and exact matching Unity export/census. Start Studio with existing launcher, prepare AI plan, review source/mapping limitations, inspect target read-only and authorize only when memory and native preflight permit. If memory constrained, close Unity after exporting and keep Unreal closed during analysis if possible; wait for model residency to clear before generation. No partial override without review; no existing asset overwrite. Record actual first failure or results, exact candidate/job and reports, not local session token or private raw logs in Git.
+- Defer additional speculative validation work until native findings justify it. Exact native binding correspondence, root-lock/post-reopen value validation, final current-branch full regression and both benchmark acceptances remain open; smoke test is not release certification. No engine or model launched remotely. Documentation only; draft PR #1 remains open.
+
 ### 2026-11-28 — Scalar readback lint correction
 
 - Owner reported TRY004 and BLE001 at f95c5e6. Use TypeError for missing callable section activation getter and catch explicit native/reflection exception families rather than a blanket Exception. Preserve ValueError mismatch as FAIL and known unavailable evidence as INCOMPLETE; unexpected errors propagate to the enclosing audit/worker error handling instead of being silently swallowed.

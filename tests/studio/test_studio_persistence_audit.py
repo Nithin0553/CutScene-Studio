@@ -374,7 +374,8 @@ def test_distinct_process_does_not_override_provenance_incomplete(tmp_path):
     ("missing_component", "STRUCTURAL_READBACK_INCOMPLETE"),
 ])
 def test_static_light_properties_are_observed_after_reopen(tmp_path, case, status):
-    from test_studio_light_properties import Actor as LightActor, Component
+    from test_studio_light_properties import Actor as LightActor
+    from test_studio_light_properties import Component
 
     _root, jobfile, candidate, fake, _assets, actors = fixture(tmp_path)
     manifest = json.loads((candidate / "automatic-setup.json").read_text())

@@ -650,7 +650,8 @@ def test_read_only_ai_native_setup_preflight(tmp_path, monkeypatch, case):
 
 @pytest.mark.parametrize("case", ["valid", "missing_api", "invalid_source"])
 def test_source_static_light_setup_is_manifest_bound_and_native_checked(tmp_path, case):
-    from test_studio_light_properties import Actor as LightActor, Component
+    from test_studio_light_properties import Actor as LightActor
+    from test_studio_light_properties import Component
 
     root, files = create(tmp_path)
     csir = json.loads(files[0].read_text())
@@ -696,9 +697,11 @@ def test_source_static_light_setup_is_manifest_bound_and_native_checked(tmp_path
 
         api.actor_sys.spawn_actor_from_class = spawn
     output = tmp_path / "receipt.json"
-    kwargs = dict(csir_path=str(files[0]), mapping_path=str(files[1]),
-                  plan_path=str(files[2]), expected_project=str(project),
-                  expected_level="/Game/Tests/L_Test", unreal_api=api)
+    kwargs = {
+        "csir_path": str(files[0]), "mapping_path": str(files[1]),
+        "plan_path": str(files[2]), "expected_project": str(project),
+        "expected_level": "/Game/Tests/L_Test", "unreal_api": api,
+    }
     if case == "missing_api":
         with pytest.raises(scene.AutomaticSetupError, match="Native light component"):
             scene.run(str(manifest), str(output), **kwargs)
@@ -774,8 +777,10 @@ def test_imported_environment_prop_mesh_is_verified_before_save(tmp_path, case):
     if case == "missing_api":
         del api.StaticMeshComponent
     output = tmp_path / "receipt.json"
-    kwargs = dict(csir_path=str(files[0]), mapping_path=str(files[1]), plan_path=str(files[2]),
-                  expected_project=str(project), expected_level="/Game/Tests/L_Test", unreal_api=api)
+    kwargs = {
+        "csir_path": str(files[0]), "mapping_path": str(files[1]), "plan_path": str(files[2]),
+        "expected_project": str(project), "expected_level": "/Game/Tests/L_Test", "unreal_api": api,
+    }
     if case == "valid":
         receipt = scene.run(str(manifest), str(output), **kwargs)
         assert receipt["static_mesh_setup"][0]["expected_mesh_path"] == expected

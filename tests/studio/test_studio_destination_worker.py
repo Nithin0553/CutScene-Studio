@@ -2,10 +2,10 @@
 import importlib.util
 import json
 import sys
-
-import pytest
 from pathlib import Path
 from types import SimpleNamespace
+
+import pytest
 
 ROOT = next(p for p in Path(__file__).resolve().parents if (p/'integrations/unreal/studio_local_editor_worker.py').exists())
 
@@ -91,7 +91,7 @@ def test_worker_start_writes_presence_and_repeated_start_does_not_register_twice
 
 @pytest.mark.parametrize('case', ['valid', 'expired', 'wrong_instance', 'wrong_code', 'failure', 'active_job'])
 def test_worker_consumes_only_read_only_native_preflight_request(tmp_path, monkeypatch, case):
-    from datetime import datetime, timedelta, timezone
+    from datetime import UTC, datetime, timedelta
 
     monkeypatch.setitem(sys.modules, 'unreal', SimpleNamespace())
     spec = importlib.util.spec_from_file_location(
@@ -104,7 +104,7 @@ def test_worker_consumes_only_read_only_native_preflight_request(tmp_path, monke
         'request_id': 'a' * 32,
         'worker_instance_id': ('old' if case == 'wrong_instance' else worker.WORKER_INSTANCE_ID),
         'worker_source_sha256': ('old' if case == 'wrong_code' else worker.WORKER_SOURCE_SHA256),
-        'requested_at': (datetime.now(timezone.utc) - timedelta(
+        'requested_at': (datetime.now(UTC) - timedelta(
             seconds=121 if case == 'expired' else 0)).isoformat(),
     }
     worker._save(tmp_path/'ai-native-preflight-request.json', request)

@@ -83,6 +83,12 @@ flowchart TD
 - No runtime implementation or real-engine transfer test is implied by architecture approval.
 
 
+### 2026-11-28 — Full Python/Node regression passed; test-only lint correction
+
+- Owner verified exact HEAD 2436ed9 on Windows: 1,168 passed, seven historical external Stage 4 evidence fixture skips, zero failures in 284.06 seconds. All 26 Node UI scenarios and both JavaScript syntax checks passed. pip check, LangGraph and other dependency imports, Python compileall, repository hygiene and git diff --check passed. No AI dependency skips. Existing untracked Unity package .meta files preserved; do not clean or stage them incidentally.
+- Full Ruff tests reported eight diagnostics across five test modules: F401 unused import, four I001 import blocks, two C408 dict constructors and one UP017 UTC alias. Applied only those equivalent test-only edits. No production conversion, runtime, assertions, skips or thresholds changed. Python 3.11+ supports datetime.UTC.
+- Full regression baseline now 1,168 passed / seven external skips at 2436ed9; lint correction not run remotely. Re-run full Ruff tests and five changed test modules before final coverage audit. No current native acceptance or release certification. Draft PR #1 remains open. Keep Unity, Unreal and Ollama closed.
+
 ### 2026-11-28 — Repair UI regression passed; full software verification checkpoint
 
 - Owner confirmed all UI and Python integration checks passed at c45c78f (exact Python count not supplied; Node suite contains 26 scenarios). Draft PR #1 remains open; no current workflow runs returned. Latest complete confirmed Python baseline remains 822 passed / seven historical external Stage 4 fixture skips; later targeted regressions do not establish current full-suite counts.
@@ -636,7 +642,7 @@ Use the correct checkout, workspace, target project and level. If an old module 
 | Native visual result | Screenshot showed dark/black viewport; cause not established. Could be empty/unlit environment, camera/framing, asset setup, or visibility issue. Inspect before changing source-equivalent scene |
 | Benchmark 001 | New native full acceptance not yet verified |
 | Benchmark 002 | New native full acceptance not yet verified |
-| Automated tests | Verified at handoff HEAD 3702f93: [push CI 45452676096](https://github.com/Nithin0553/CutScene-Studio/actions/runs/45452676096) and [PR CI 45452697076](https://github.com/Nithin0553/CutScene-Studio/actions/runs/45452697076) succeeded; push jobs on Windows and Ubuntu passed Python compilation, pytest, JS syntax and UI regression, Ruff and repository hygiene. Last implementation baseline 9245e5b also passed. |
+| Automated tests | Owner-confirmed Windows full suite at 2436ed9: 1,168 passed, seven historical external Stage 4 skips, zero failures (284.06 s); 26 Node UI scenarios and syntax, dependency, compileall, hygiene and whitespace checks passed. Eight test-only Ruff diagnostics corrected in next commit; rerun pending. Historical CI passes at 3702f93 and 9245e5b do not certify current HEAD. |
 | Public stable release | Not merged; no declared license; release candidate only |
 
 Known UI limitations: project folder checkmarks/toast are not proof of a live editor connection; transfer screen now reflects actual target editor validity, but project screen still has folder-validation indicators. Multiple valid matching source records require manual selection; auto-select exists only for a single valid match. Source details may include partially captured components (collision/URP/signal behavior not Unreal-verified). Keep those limitations explicit. No blanket partial-transfer override to hide errors.

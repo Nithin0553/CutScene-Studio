@@ -1,7 +1,6 @@
 """Repair proposals are advisory, source-bound and at most one per job."""
 import hashlib
 import json
-from pathlib import Path
 from types import SimpleNamespace
 
 import pytest

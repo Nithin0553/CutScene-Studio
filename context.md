@@ -83,6 +83,11 @@ flowchart TD
 - No runtime implementation or real-engine transfer test is implied by architecture approval.
 
 
+### 2026-11-28 — First native UI preparation blocker: AudioListener
+
+- Owner screenshot during Benchmark 001 UI preparation shows strict source census blocked on two UnityEngine.AudioListener occurrences, CAM_A_Wide and CAM_B_Close, both NATIVE_COMPONENT_EXTRACTION_OR_ADAPTER_REQUIRED; ten native source snapshots recorded with collision, URP and signal behavior unverified. UI states no Unreal assets modified. This is a pre-analysis census gate, not a native transfer failure. Enabled states and runtime listener switching have not been supplied.
+- For the controlled smoke test only, recommend the existing explicit Prepare supported parts action after review. Keep AI enabled, source export and capture unchanged, preserve strict gate and record the run as partial; do not remove components or reclassify them without evidence. Sequencer audio sections are distinct from spatial listener behavior. Unity requires one active listener; Unreal player-controller audio listener defaults/overrides are different. A future general listener adapter needs source active-state and camera-cut listener ownership evidence, explicit destination runtime semantics and native audio validation. No conversion code changed. Await AI preparation screen or exact next blocker. No native generation or fidelity claim.
+
 ### 2026-11-28 — Transition to controlled real UI transfer testing
 
 - Owner asked to stop repeating extensive software suites and move to actual UI transfer. Recommend controlled Benchmark 001 AI-assisted native smoke test now, then Benchmark 002 after diagnosing real findings. Last complete baseline: 1,168 passed/seven historical external skips; 26 UI scenarios passed. Latest scalar readback lint correction at 7f2ce87 and six new cases not yet locally verified. One optional focused Ruff + scalar test check is sufficient before this smoke test; do not require another full regression before launch.

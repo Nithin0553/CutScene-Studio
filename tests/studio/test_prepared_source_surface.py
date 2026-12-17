@@ -61,6 +61,11 @@ def test_source_census_is_reconciled_with_immutable_transfer_evidence(tmp_path):
     )
     assert report["source_feature_surface"]["project_identity_proven"] is True
     assert report["source_feature_surface"]["unresolved_component_count"] == 0
+    coverage = report["cedx_accountability"]
+    assert coverage["source_sense"] == "DETAILED"
+    assert coverage["occurrences"] == len(report["ced_preflight"]["findings"]) + 1
+    assert coverage["rows"][-1]["id"] == "global-tr"
+    assert not any(row["behavior_verified"] for row in coverage["rows"])
     assert evidence["source_feature_surface_sha256"] == hashlib.sha256(
         surface_path.read_bytes()).hexdigest()
     assert evidence["source_feature_surface_path"] == str(surface_path.resolve())

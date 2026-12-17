@@ -25,8 +25,15 @@ import session
 
 
 def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "cedx":
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from tools import studio_cedx
+        return studio_cedx.main(argv[1:])
     parser = argparse.ArgumentParser(description="CutSceneAI Studio conversion orchestrator")
     actions = parser.add_subparsers(dest="action", required=True)
+    actions.add_parser("cedx", help="Prepare and inspect a CED-X material reconstruction")
     prepare = actions.add_parser("prepare", help="Source-only coverage, planning and suggestions")
     prepare.add_argument("--csir", type=Path, required=True)
     prepare.add_argument("--mapping", type=Path, required=True)

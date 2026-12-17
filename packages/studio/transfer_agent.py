@@ -117,6 +117,15 @@ class TransferAgent:
             "total_seconds": result.total_seconds,
         }
 
+    def synthesize_lerp(self, available):
+        """Use this agent's provider for one bounded, proof-checked composition."""
+        from langsmith import tracing_context
+
+        from packages.studio.cedx.synthesis import propose
+
+        with tracing_context(enabled=False):
+            return propose(self.provider, available)
+
     def select_mapping(
         self, source_feature: str, candidates: tuple[MappingCandidate, ...]
     ) -> MappingDecision:

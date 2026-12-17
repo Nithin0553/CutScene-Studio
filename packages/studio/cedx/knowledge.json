@@ -1,0 +1,25 @@
+{
+  "revision": "1.0.0",
+  "unity_package": "com.unity.shadergraph",
+  "shader_graph_major": [17],
+  "unreal_minor": ["5.8"],
+  "evidence": {
+    "unity": "https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/Sine-Node.html",
+    "unreal": "https://dev.epicgames.com/documentation/en-us/unreal-engine/math-material-expressions-in-unreal-engine",
+    "commands": "https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/MaterialEditingLibrary"
+  },
+  "operations": {
+    "lerp": {"meaning": "A + (B - A) * T with no clamping", "recipes": {"linear": ["LinearInterpolate", 0, 1, 2], "arithmetic": ["Add", 0, ["Multiply", ["Subtract", 1, 0], 2]]}},
+    "scalar": {"meaning": "Scalar constant", "recipes": {"constant": ["Constant", "$value"]}},
+    "parameter": {"meaning": "Exposed scalar with material override", "recipes": {"parameter": ["ScalarParameter", "$value"]}},
+    "color": {"meaning": "Linear RGB", "recipes": {"rgb": ["Constant3Vector", "$value"]}},
+    "texture": {"meaning": "Sample sRGB color at UV0, RGB output", "recipes": {"uv0": ["TextureSample", "$value"]}},
+    "time": {"meaning": "Elapsed scaled seconds, clock origin requires observation", "recipes": {"clock": ["Time"]}},
+    "multiply": {"meaning": "Component-wise product with scalar broadcast", "recipes": {"product": ["Multiply", 0, 1]}},
+    "add": {"meaning": "Component-wise sum with scalar broadcast", "recipes": {"sum": ["Add", 0, 1]}},
+    "subtract": {"meaning": "Component-wise difference", "recipes": {"difference": ["Subtract", 0, 1], "negate_add": ["Add", 0, ["Multiply", 1, ["Constant", -1.0]]]}},
+    "one_minus": {"meaning": "1 minus input without clamping", "recipes": {"invert": ["OneMinus", 0], "subtract_from_one": ["Subtract", ["Constant", 1.0], 0]}},
+    "sine": {"meaning": "sin(x) in radians. Unreal Sine uses cycles at period 1. Convert x/(2*pi) or set period 2*pi.", "recipes": {"cycles": ["Sine", ["Multiply", 0, ["Constant", 0.15915494309189535]]], "period": ["SineRadians", 0]}},
+    "cosine": {"meaning": "cos(x) in radians. Can phase shift sine by a quarter cycle.", "recipes": {"cos_cycles": ["Cosine", ["Multiply", 0, ["Constant", 0.15915494309189535]]], "phase_shift": ["Sine", ["Add", ["Multiply", 0, ["Constant", 0.15915494309189535]], ["Constant", 0.25]]]}}
+  }
+}

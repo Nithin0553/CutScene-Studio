@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 import adaptive_components
+from cedx.coverage import account as cedx_account
 import ced_preflight
 import csir_plan
 import feature_dispatch
@@ -910,6 +911,7 @@ def compose_files(
         )
     report["adaptive_components"] = adaptive
     report["source_feature_surface"] = source_surface
+    report["cedx_accountability"] = cedx_account(report["ced_preflight"], source_surface, feature_dispatch)
     report["source_feature_surface_state"] = (
         "SOURCE_CENSUS_VERIFIED_NO_UNRESOLVED_COMPONENTS"
         if source_surface and not source_surface["unresolved_component_count"]

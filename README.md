@@ -4,6 +4,13 @@ A local Unity Timeline → Unreal Level Sequence transfer tool with an optional 
 
 **Release candidate — native editor validation required.** Deterministic transfer works without an AI provider. The optional AI workflow uses local Ollama and LangGraph; it requires no cloud API key. Native execution remains deterministic and explicitly authorized. This independent repository derives from the original pre-agent Studio and retains selected deterministic integration fixes. Historical benchmark passes are not a certification of this new build.
 
+## Experimental CED-X material reconstruction
+
+On this branch, run `python tools/studio.py cedx --demo --out ../cedx-demo` to inspect
+a shader transfer without opening an editor. The [CED-X guide](docs/CED_X.md)
+covers Unity export, optional local AI, Unreal staging and phase verification.
+This experiment is separate from the Start Transfer button.
+
 ## Development handoff
 
 Read [context.md](context.md) and [AGENTS.md](AGENTS.md) before continuing development. The context file records current repository state, native evidence, known blockers and next steps; update it with every change.
@@ -13,7 +20,7 @@ Read [context.md](context.md) and [AGENTS.md](AGENTS.md) before continuing devel
 Install Git, Python 3.11+, a compatible Unity editor with Timeline, and Unreal Engine with Python Editor Script Plugin and Editor Scripting Utilities enabled. Use a backed-up target project.
 
 ```powershell
-git clone --branch feature/deterministic-studio-v1 https://github.com/Nithin0553/CutScene-Studio.git
+git clone --branch feature/ced-x-dynamic-reconstruction https://github.com/Nithin0553/CutScene-Studio.git
 cd CutScene-Studio
 powershell -ExecutionPolicy Bypass -File .\tools\install_studio.ps1
 powershell -ExecutionPolicy Bypass -File .\tools\start_studio.ps1

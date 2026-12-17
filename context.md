@@ -1,6 +1,6 @@
 # CutScene Studio — Living Development Context
 
-Last updated: 2026-11-28. This is the canonical handoff for the **new standalone repository**, not the earlier AI-agent research Studio.
+Last updated: 2026-12-17. This is the canonical handoff for the **new standalone repository**, not the earlier AI-agent research Studio.
 
 ## 1. Start here in every new chat
 
@@ -10,7 +10,7 @@ Last updated: 2026-11-28. This is the canonical handoff for the **new standalone
 4. Update this file in the same commit or PR as every code, configuration, documentation, test, or workflow change. Record native test observations and decisions here as they occur, even when no implementation changes are required.
 5. Push requested changes to the active branch, verify the resulting commit, and report actual test results, blockers and local steps. Do not claim an engine test was run remotely when it was not.
 
-Resume prompt: "Read context.md and AGENTS.md from Nithin0553/CutScene-Studio on feature/deterministic-studio-v1. Verify the latest repository state, then continue from the last unresolved step."
+Resume prompt: "Read context.md and AGENTS.md from Nithin0553/CutScene-Studio on feature/ced-x-dynamic-reconstruction. Verify the latest repository state, then continue from the last unresolved step."
 
 ## 2. Repository and release state
 
@@ -82,6 +82,13 @@ flowchart TD
 - Existing deterministic components on this feature branch must be inspected and reused where suitable; targeted Ollama/LangGraph software checks have passed; full current-branch regression and native acceptance are distinct.
 - No runtime implementation or real-engine transfer test is implied by architecture approval.
 
+
+### 2026-12-17 — Dynamic CED-X material experiment
+
+- Development branch `feature/ced-x-dynamic-reconstruction` from integration HEAD `b1c2336dbf5434eb0368c8bba057280045788430`. Draft PR #1 remains separate. Owner requested dynamic knowledge, composition, engine reconstruction, repair and verified learning. See [CED-X guide](docs/CED_X.md).
+- Added source accountability to file-based backend reports, a Unity material snapshot menu and Shader Graph 17 MultiJson reader, versioned operations and offline document-change checks, capability-constrained compiler with DOT inspection and CPU comparisons, single-agent mapping selection and proof-checked Lerp program synthesis, explicit Unreal 5.8 material staging and CineTwin unlit phase probes. Up to three reviewed attempts. Local experience only influences selection after revalidation. No arbitrary model scripts, changes to existing sequences, separate agents or new automatic writes via Start Transfer.
+- Local Linux Python 3.12 baseline 1194 passed / 8 skipped. After implementation 1230 passed / 8 skipped (Windows launcher and seven missing external Stage 4 fixtures). All 26 Node UI scenarios, both JS syntax checks, compileall, Ruff tests and new modules, hygiene and diff checks passed. Two simulation plans matched and Graphviz rendered the glow example. Fixed summary-only Source Sense compatibility after regression. Native editor calls and Ollama responses were mocked in tests.
+- Neither editor nor Ollama was available for live testing. This branch is experimental. No full material or scene parity claim. Scoped to one selected URP material, supported operations, staged assets and a seven-input RGB probe. No general script conversion, automatic texture import, website crawler or scene assignment. Next run the native phase experiment and a changed graph per guide in disposable matching engines. Inspect diagnostics before expanding supported nodes. The B001 UI attribution investigation below remains open.
 
 ### 2026-11-28 — AI proposal attribution blocker during UI smoke test
 

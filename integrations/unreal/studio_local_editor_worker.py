@@ -736,3 +736,15 @@ def stop():
         return
     unreal.unregister_slate_post_tick_callback(HANDLE)
     HANDLE = None
+
+
+def inspect_material_target():
+    """Read-only Engine Capability probe for the CED-X material compiler."""
+    import cedx_material
+    return cedx_material.inspect_target(unreal)
+
+
+def reconstruct_material(snapshot_path, review_path, **approval):
+    """Editor Python entry point only. Never accept general scripts via the queue."""
+    import cedx_material
+    return cedx_material.apply(snapshot_path, review_path, **approval)
